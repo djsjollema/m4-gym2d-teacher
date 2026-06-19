@@ -18,8 +18,7 @@ public class Spawner : MonoBehaviour
         for (int i = 0; i < numberOfEnemies; i++)
         {
             BlueEnemy instanceOfBlueEnemy = Instantiate(blueEnemyPrefab, transform.position, Quaternion.identity);
-            instanceOfBlueEnemy.waypoints = path.waypoints;
-            //instanceOfBlueEnemy.transform.position = 
+            instanceOfBlueEnemy.waypoints = path.waypoints; 
             yield return new WaitForSeconds(2f);
         }
     }
