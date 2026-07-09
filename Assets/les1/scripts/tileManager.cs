@@ -34,6 +34,8 @@ public class tileManager : MonoBehaviour
 
     private IEnumerator MyCellIterator()
     {
+        isIterating = true;
+
         Vector3Int cellPos = new Vector3Int(i + xstart, j + ystart, 0);
         myTilemap.SetTileFlags(cellPos, TileFlags.None);
         myTilemap.SetColor(cellPos, Color.red);
@@ -56,18 +58,25 @@ public class tileManager : MonoBehaviour
         {
             j = 0;
         }
+
+        isIterating = false;
     }
+
+    bool isIterating = false;
 
     void Update()
     {
-        StartCoroutine(MyCellIterator());
+        if (!isIterating)
+        {
+            StartCoroutine(MyCellIterator());
+        }
         /*
         for (int x = 0; x < width; x++)
         {
             //
             for (int y = 0; y < height; y++)
             {
-                
+
 
                 Vector3Int cellPos = new Vector3Int(x + xstart, y + ystart, 0);
                 myTilemap.SetTileFlags(cellPos, TileFlags.None);

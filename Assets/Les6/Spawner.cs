@@ -4,12 +4,15 @@ using System.Collections;
 public class Spawner : MonoBehaviour
 {
     [SerializeField] BlueEnemy blueEnemyPrefab;
-    int numberOfEnemies = 5;
-    Path path;
+    [SerializeField] Path path;
+    [SerializeField] int numberOfEnemies = 5;
 
     void Start()
     {
-        path = FindAnyObjectByType<Path>();
+        if (path == null)
+        {
+            path = FindAnyObjectByType<Path>();
+        }
         StartCoroutine(SpawnEnemies());
     }
 

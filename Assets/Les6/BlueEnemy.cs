@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
+
 public class BlueEnemy : MonoBehaviour
 {
     [SerializeField] Animator animator;
@@ -19,24 +20,23 @@ public class BlueEnemy : MonoBehaviour
 
     void Update()
     {
-        //transform.position += Vector3.right * speed *Time.deltaTime;
-
-        //target = index++;
-        if (index >= waypoints.Length)
+        if (index >= waypoints.Length - 1)
         {
-            //Destroy(gameObject);
+            Destroy(gameObject);
+            return;
         }
-        Debug.Log($"index is {index} en target is {target}");
+
         Vector3 differenceVector = waypoints[index + 1].position - transform.position;
-        float distance = differenceVector.magnitude;
+        float distanceSqr = differenceVector.sqrMagnitude;
         Vector3 direction = differenceVector.normalized;
-        if(distance < 0.02f)
+        transform.right = direction;
+
+        if (distanceSqr < 0.0004f)
         {
-            //index++;
+            index++;
         }
+
         transform.position += direction * speed * Time.deltaTime;
-
-
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

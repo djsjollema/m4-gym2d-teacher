@@ -5,6 +5,9 @@ public class Bullet : MonoBehaviour
     public Vector3 direction = Vector3.right;
     float speed = 10f;
 
+    [System.NonSerialized]
+    public BlueEnemy hitEnemy;
+
     void Start()
     {
         Destroy(gameObject, 3f);
@@ -21,12 +24,17 @@ public class Bullet : MonoBehaviour
         if (collision.gameObject.CompareTag("Wall"))
         {
             Destroy(gameObject);
+            return;
         }
 
         if (collision.gameObject.CompareTag("Enemy"))
         {
+            BlueEnemy enemy = collision.gameObject.GetComponent<BlueEnemy>();
+            if (enemy != null)
+            {
+                enemy.speed = 0;
+            }
             Destroy(gameObject);
-            collision.gameObject.GetComponent<BlueEnemy>().speed = 0;
         }
     }
 
